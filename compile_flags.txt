@@ -1,0 +1,6 @@
+-Iinclude
+-Idrivers
+-mcpu=cortex-m4
+-mthumb
+-ffreestanding
+--target=arm-none-eabi

@@ -2,3 +2,7 @@
 *.o
 *.bin
 *.map
+build/
+*.o
+*.elf
+*.bin
