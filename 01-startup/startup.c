@@ -16,7 +16,7 @@ void Default_Handler(void);
 
 /* Weak alias
  * for core system exceptions,
- * Using default handlers unless osmeone writes a real one*/
+ * Using default handlers unless someone writes a real one*/
 void NMI_Handler(void) __attribute__((weak, alias("Default_Handler")));
 void HardFault_Handler(void) __attribute__((weak, alias("Default_Handler")));
 void MemManage_Handler(void) __attribute__((weak, alias("Default_Handler")));

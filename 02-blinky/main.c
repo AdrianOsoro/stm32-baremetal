@@ -36,9 +36,9 @@ int main(void) {
 
   while (1) {
     GPIO_BSRR = (1UL << LED_PIN); /* on: 0x00000020 */
-    delay(500000);
+    delay(250000);
     GPIO_BSRR = (1UL << (LED_PIN + 16)); /* off: 0x00200000 */
-    delay(500000);
+    delay(250000);
   }
 
   /* Should never return */
