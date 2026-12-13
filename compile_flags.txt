@@ -4,3 +4,6 @@
 -mthumb
 -ffreestanding
 --target=arm-none-eabi
+-std=gnu11
+-Wall
+-Wextra
