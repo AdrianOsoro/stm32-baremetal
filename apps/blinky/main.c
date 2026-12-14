@@ -13,8 +13,8 @@ int main(void) {
 
   while (1) {
     gpio_led_on();
-    delay(250000);
+    delay(500000);
     gpio_led_off();
-    delay(250000);
+    delay(500000);
   }
 }

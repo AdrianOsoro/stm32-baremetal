@@ -50,19 +50,41 @@ typedef struct {
   volatile uint32_t AHB1RSTR;
   volatile uint32_t AHB2RSTR;
   volatile uint32_t AHB3RSTR;
-  uint32_t RESERVEDO;
+  uint32_t RESERVED0;
   volatile uint32_t APB1RSTR;
   volatile uint32_t APB2RSTR;
   uint32_t RESERVED1[2];
-  volatile uint32_t AHB1ENR;
-  // to be continued.....
+  volatile uint32_t AHB1ENR; // 0x30
+  volatile uint32_t AHB2ENR; // 0x34
+  volatile uint32_t AHB3ENR; // 0x38
+  uint32_t RESERVED2;        // 0x3C
+  volatile uint32_t APB1ENR; // 0x40
+  volatile uint32_t APB2ENR; // 0x44
 } RCC_TypeDef;
 
 _Static_assert(offsetof(RCC_TypeDef, AHB1ENR) == 0x30, "AHB1ENR");
-//_Static_assert(offsetof(RCC_TypeDef, APB1ENR) == 0x40, "APB1ENR");
-//_Static_assert(offsetof(RCC_TypeDef, APB2ENR) == 0x44, "APB2ENR");
+_Static_assert(offsetof(RCC_TypeDef, APB1ENR) == 0x40, "APB1ENR");
+_Static_assert(offsetof(RCC_TypeDef, APB2ENR) == 0x44, "APB2ENR");
 
 #define RCC ((RCC_TypeDef *)RCC_BASE)
+
+/* USART defines */
+#define USART2_BASE 0x40004400UL
+
+typedef struct {
+  volatile uint32_t SR;
+  volatile uint32_t DR;
+  volatile uint32_t BRR;
+  volatile uint32_t CR1;
+  volatile uint32_t CR2;
+  volatile uint32_t CR3;
+  volatile uint32_t GTPR;
+} USART_TypeDef;
+
+_Static_assert(offsetof(USART_TypeDef, BRR) == 0x08, "USART BRR offset");
+_Static_assert(offsetof(USART_TypeDef, GTPR) == 0x18, "USART GTPR offset");
+
+#define USART2 ((USART_TypeDef *)USART2_BASE)
 
 /* Old macros, would need to remove later. */
 #define RCC_AHB1ENR (*(volatile uint32_t *)(RCC_BASE + 0x30UL))

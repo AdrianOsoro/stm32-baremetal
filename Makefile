@@ -1,33 +1,30 @@
 CC       = arm-none-eabi-gcc
 CPUFLAGS = -mcpu=cortex-m4 -mthumb
-CFLAGS   = $(CPUFLAGS) -std=gnu11 -g -O0 -ffreestanding -Wall -Wextra -Werror -Iinclude -Idrivers
-APP ?= blinky
-LDFLAGS  = $(CPUFLAGS) -nostdlib -T linker.ld -Wl,-Map=build/$(APP).map
+CFLAGS   = $(CPUFLAGS) -std=gnu11 -g -O0 -ffreestanding -Wall -Wextra -Werror \
+           -Iinclude -Idrivers -MMD -MP
+APP     ?= blinky
+BUILD    = build/$(APP)
+LDFLAGS  = $(CPUFLAGS) -nostdlib -T linker.ld -Wl,-Map=$(BUILD)/$(APP).map
 
-OBJS = build/startup.o build/$(APP)/main.o build/gpio.o build/rcc.o
+SRCS = startup.c $(wildcard drivers/*.c) apps/$(APP)/main.c
+OBJS = $(patsubst %.c,$(BUILD)/%.o,$(SRCS))
+DEPS = $(OBJS:.o=.d)
 
-.PHONY: all clean
+.PHONY: all clean flash
 
-all: build/$(APP).elf
+all: $(BUILD)/$(APP).elf
 
-build/$(APP).elf: $(OBJS) linker.ld
-	$(CC) $(LDFLAGS) $(OBJS) -o build/$(APP).elf
+$(BUILD)/$(APP).elf: $(OBJS) linker.ld
+	$(CC) $(LDFLAGS) $(OBJS) -o $@
 
-build/startup.o: startup.c include/stm32f446.h | build
-	$(CC) $(CFLAGS) -c startup.c -o build/startup.o
+$(BUILD)/%.o: %.c
+	@mkdir -p $(dir $@)
+	$(CC) $(CFLAGS) -c $< -o $@
 
-build/$(APP)/main.o: apps/$(APP)/main.c include/stm32f446.h drivers/gpio.h drivers/rcc.h | build
-	mkdir -p build/$(APP)
-	$(CC) $(CFLAGS) -c apps/$(APP)/main.c -o build/$(APP)/main.o
-
-build/gpio.o: drivers/gpio.c include/stm32f446.h drivers/gpio.h | build
-	$(CC) $(CFLAGS) -c drivers/gpio.c -o build/gpio.o
-
-build/rcc.o: drivers/rcc.c include/stm32f446.h drivers/rcc.h | build
-	$(CC) $(CFLAGS) -c drivers/rcc.c -o build/rcc.o
-
-build:
-	mkdir -p build
+flash: $(BUILD)/$(APP).elf
+	openocd -f board/st_nucleo_f4.cfg -c "program $(abspath $<) verify reset exit"
 
 clean:
 	rm -rf build
+
+-include $(DEPS)
