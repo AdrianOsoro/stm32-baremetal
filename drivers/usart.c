@@ -1,7 +1,8 @@
 #include "usart.h"
 #include "stm32f446.h"
-#include <stddef.h>
 #include <stdint.h>
+
+static const char digits[] = "0123456789ABCDEF";
 
 void usart_init(USART_TypeDef *USARTx, uint32_t brr) {
   /* write UE bit in USART_CR1  and define word length*/
@@ -39,24 +40,28 @@ void usart_puts(USART_TypeDef *USARTx, const char *s) {
     ;
 }
 
+void usart_put_uint(USART_TypeDef *USARTx, uint32_t value, uint32_t base) {
+  if (base < 2 || base > 16) {
+    return; /* digits[] only covers 2...16 */
+  }
+
+  char buf[32]; /* worst case: base 2, 32 bits */
+  int i = 0;
+  do {
+    buf[i++] = digits[value % base];
+    value /= base;
+  } while (value > 0);
+
+  while (i > 0) {
+    usart_putc(USARTx, buf[--i]);
+  }
+}
+
 void usart_put_u32(USART_TypeDef *USARTx, uint32_t value) {
-  /* count digits */
-  uint32_t temp = value;
-  size_t len = (temp == 0) ? 1 : 0;
-  while (temp > 0) {
-    temp /= 10;
-    len++;
-  }
+  usart_put_uint(USARTx, value, 10);
+}
 
-  /* fill from the right: last digit goes in the last slot*/
-  char buf[10]; /* max uint32 = 4294967295 = 10 digits */
-  for (size_t i = len; i > 0; i--) {
-    buf[i - 1] = (char)('0' + value % 10);
-    value /= 10;
-  }
-
-  /* send left to right */
-  for (size_t i = 0; i < len; ++i) {
-    usart_putc(USARTx, buf[i]);
-  }
+void usart_put_hex32(USART_TypeDef *USARTx, uint32_t value) {
+  usart_puts(USARTx, "0x");
+  usart_put_uint(USARTx, value, 16);
 }

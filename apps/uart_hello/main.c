@@ -34,8 +34,21 @@ int main(void) {
     usart_put_u32(USART2, tests[i]);
     usart_puts(USART2, "\r\n");
   }
-
-  uint32_t next = millis(); /* schedule starts now */
+  usart_put_u32(USART2, 0);
+  usart_puts(USART2, "\r\n"); /* 0 */
+  usart_put_u32(USART2, 4294967295UL);
+  usart_puts(USART2, "\r\n"); /* 4294967295 */
+  usart_put_hex32(USART2, 0x3E7F);
+  usart_puts(USART2, "\r\n"); /* 0x3E7F */
+  usart_put_hex32(USART2, 0xDEADBEEF);
+  usart_puts(USART2, "\r\n"); /* 0xDEADBEEF */
+  usart_put_hex32(USART2, 0);
+  usart_puts(USART2, "\r\n"); /* 0x0 */
+  usart_put_uint(USART2, 5, 2);
+  usart_puts(USART2, "\r\n"); /* 101 */
+  usart_put_hex32(USART2, STK->CTRL);
+  usart_puts(USART2, "\r\n"); /* 0x10007 or 0x7 */
+  uint32_t next = millis();   /* schedule starts now */
 
   while (1) {
     usart_puts(USART2, "ms=");
