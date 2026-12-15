@@ -1,12 +1,11 @@
 #include "gpio.h"
 #include "stm32f446.h"
+#include "systick.h"
 #include "usart.h"
 #include <stdint.h>
 
-static void delay(uint32_t n) {
-  for (volatile uint32_t i = 0; i < n; ++i) {
-  }
-}
+static volatile uint32_t cb_count = 0;
+static void on_tick(void) { cb_count++; }
 
 static void board_init(void) {
   /* clocks */
@@ -26,11 +25,30 @@ static void board_init(void) {
 int main(void) {
   board_init();
   usart_init(USART2, 0x8B);
+  systick_init();
+  systick_set_callback(on_tick);
+
+  /* edge cases, printed once */
+  uint32_t tests[] = {0, 7, 10, 1000, 4294967295UL};
+  for (size_t i = 0; i < sizeof tests / sizeof tests[0]; i++) {
+    usart_put_u32(USART2, tests[i]);
+    usart_puts(USART2, "\r\n");
+  }
+
+  uint32_t next = millis(); /* schedule starts now */
+
   while (1) {
-    usart_puts(USART2, "hello\r\n");
+    usart_puts(USART2, "ms=");
+    usart_put_u32(USART2, millis());
+    usart_puts(USART2, "\r\n");
+
+    /* Advance the deadline before doing the work */
+    next += 500;
     gpio_led_on();
-    delay(500000);
+    delay_until(next);
+
+    next += 500;
     gpio_led_off();
-    delay(500000);
+    delay_until(next);
   }
 }

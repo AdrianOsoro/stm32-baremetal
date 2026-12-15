@@ -86,6 +86,21 @@ _Static_assert(offsetof(USART_TypeDef, GTPR) == 0x18, "USART GTPR offset");
 
 #define USART2 ((USART_TypeDef *)USART2_BASE)
 
+#define STK_BASE 0xE000E010UL
+
+typedef struct {
+  volatile uint32_t CTRL;
+  volatile uint32_t LOAD;
+  volatile uint32_t VAL;
+  volatile uint32_t CALIB;
+} STK_TypeDef;
+
+_Static_assert(offsetof(STK_TypeDef, LOAD) == 0x04, "STK LOAD offset");
+_Static_assert(offsetof(STK_TypeDef, VAL) == 0x08, "STK VAL offset");
+_Static_assert(offsetof(STK_TypeDef, CALIB) == 0x0C, "STK CALIB offset");
+
+#define STK ((STK_TypeDef *)STK_BASE)
+
 /* Old macros, would need to remove later. */
 #define RCC_AHB1ENR (*(volatile uint32_t *)(RCC_BASE + 0x30UL))
 #define GPIOA_MODER (*(volatile uint32_t *)(GPIOA_BASE + 0x00UL))

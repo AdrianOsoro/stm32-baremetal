@@ -13,7 +13,6 @@ DEPS = $(OBJS:.o=.d)
 .PHONY: all clean flash
 
 all: $(BUILD)/$(APP).elf
-
 $(BUILD)/$(APP).elf: $(OBJS) linker.ld
 	$(CC) $(LDFLAGS) $(OBJS) -o $@
 
