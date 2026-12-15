@@ -6,7 +6,7 @@ APP     ?= blinky
 BUILD    = build/$(APP)
 LDFLAGS  = $(CPUFLAGS) -nostdlib -T linker.ld -Wl,-Map=$(BUILD)/$(APP).map
 
-SRCS = startup.c $(wildcard drivers/*.c) apps/$(APP)/main.c
+SRCS = startup.c board.c $(wildcard drivers/*.c) apps/$(APP)/main.c
 OBJS = $(patsubst %.c,$(BUILD)/%.o,$(SRCS))
 DEPS = $(OBJS:.o=.d)
 
