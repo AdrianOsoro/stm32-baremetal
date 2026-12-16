@@ -3,6 +3,12 @@
 #include "stm32f446.h"
 #include "systick.h"
 #include "usart.h"
+#include "kprintf.h"
+
+static void board_console_putc(char c)
+{
+	usart_putc(USART2, c);
+}
 
 void board_init(void)
 {
@@ -21,4 +27,6 @@ void board_init(void)
 
 	usart_init(USART2, 0x8B); /* 115200 @ 16 MHz HSI */
 	systick_init(); /* 1 ms tick */
+
+	kprintf_set_output(board_console_putc);
 }
