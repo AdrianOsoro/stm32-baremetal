@@ -1,7 +1,7 @@
 CC       = arm-none-eabi-gcc
 CPUFLAGS = -mcpu=cortex-m4 -mthumb
-CFLAGS   = $(CPUFLAGS) -std=gnu11 -g -O0 -ffreestanding -Wall -Wextra -Werror \
-           -Iinclude -Idrivers -MMD -MP
+CFLAGS = $(CPUFLAGS) -std=gnu11 -g -O0 -ffreestanding -Wall -Wextra -Wshadow -Wstrict-prototypes -Werror \
+         -Iinclude -Idrivers -MMD -MP
 APP     ?= blinky
 BUILD    = build/$(APP)
 LDFLAGS  = $(CPUFLAGS) -nostdlib -T linker.ld -Wl,-Map=$(BUILD)/$(APP).map
