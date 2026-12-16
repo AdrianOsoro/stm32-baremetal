@@ -6,7 +6,7 @@ adapted for bare-metal C on the STM32F446 (no HAL, no libopencm3).
 ## 1. Types
 
 | What | Type |
-|---|---|
+| --- | --- |
 | Register fields, peripheral structs, hardware layouts | `volatile uint32_t` (or `uint8_t`/`uint16_t` where the hardware is that wide) |
 | Data whose exact width matters: ticks, addresses-as-data, baud divisors, protocol fields, values being bit-manipulated | `uint8_t` … `uint64_t` / `int8_t` … `int64_t` |
 | Counts, loop indices, ordinary integers | `int` (`unsigned int` only when the value can never be negative and you are doing bit/modulo arithmetic on it) |
@@ -89,3 +89,12 @@ and fix what it finds rather than adding casts.
 - [ ] No magic register bits outside peripheral headers.
 - [ ] Every cast has a reason.
 - [ ] `clang-format` run.
+
+## 10. Formatting
+
+- Formatting follows the Linux kernel `.clang-format` (copied from the kernel
+  source root): tabs, 8-wide indent, 80 columns, function braces on their own line.
+- Run `clang-format -i` on every changed `.c`/`.h` file before committing.
+- Formatting-only changes go in their own commit, never mixed with code changes.
+- Before committing, build every app:
+  `make clean && for app in blinky console kprintf_test; do make APP=$app || break; done`
