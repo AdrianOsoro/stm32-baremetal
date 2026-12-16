@@ -2,8 +2,6 @@
 #include "stm32f446.h"
 #include <stdint.h>
 
-static const char digits[] = "0123456789ABCDEF";
-
 void usart_init(USART_TypeDef *USARTx, uint32_t brr) {
   /* write UE bit in USART_CR1  and define word length*/
   USARTx->CR1 |= (1UL << 13);
@@ -27,7 +25,7 @@ void usart_putc(USART_TypeDef *USARTx, char c) {
    * 1: data transferred to shift register */
   while (!(USARTx->SR & (1UL << 7))) {
   }
-  USARTx->DR = c;
+  USARTx->DR = (uint8_t)c;
 }
 void usart_puts(USART_TypeDef *USARTx, const char *s) {
   while (*s) {
@@ -38,30 +36,4 @@ void usart_puts(USART_TypeDef *USARTx, const char *s) {
    * 1: Transmission complete */
   while (!(USARTx->SR & (1UL << 6)))
     ;
-}
-
-void usart_put_uint(USART_TypeDef *USARTx, uint32_t value, uint32_t base) {
-  if (base < 2 || base > 16) {
-    return; /* digits[] only covers 2...16 */
-  }
-
-  char buf[32]; /* worst case: base 2, 32 bits */
-  int i = 0;
-  do {
-    buf[i++] = digits[value % base];
-    value /= base;
-  } while (value > 0);
-
-  while (i > 0) {
-    usart_putc(USARTx, buf[--i]);
-  }
-}
-
-void usart_put_u32(USART_TypeDef *USARTx, uint32_t value) {
-  usart_put_uint(USARTx, value, 10);
-}
-
-void usart_put_hex32(USART_TypeDef *USARTx, uint32_t value) {
-  usart_puts(USARTx, "0x");
-  usart_put_uint(USARTx, value, 16);
 }
