@@ -1,4 +1,5 @@
 #include <limits.h>
+#include <stddef.h>
 
 #include "board.h"
 #include "kprintf.h"
@@ -17,9 +18,10 @@ static void end_line(void)
 int main(void)
 {
 	int n;
+
 	board_init();
 
-	kprintf("\r\n--- usart_test start ---\r\n");
+	kprintf("\r\n--- kprintf_test start ---\r\n");
 
 	/* decimal */
 	want("0");
@@ -130,7 +132,7 @@ int main(void)
 	kprintf(" n=%d", n);
 	end_line();
 
-	kprintf("--- usart_test end ---\r\n");
+	kprintf("--- kprintf_test end ---\r\n");
 
 	while (1) {
 	}
