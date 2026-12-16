@@ -15,15 +15,15 @@
 #define GPIOH_BASE 0x40021C00UL
 
 typedef struct {
-  volatile uint32_t MODER; // offset 0x00
-  volatile uint32_t OTYPER;
-  volatile uint32_t OSPEEDR;
-  volatile uint32_t PUPDR;
-  volatile uint32_t IDR;
-  volatile uint32_t ODR;
-  volatile uint32_t BSRR;
-  volatile uint32_t LCKR;
-  volatile uint32_t AF[2];
+	volatile uint32_t MODER; // offset 0x00
+	volatile uint32_t OTYPER;
+	volatile uint32_t OSPEEDR;
+	volatile uint32_t PUPDR;
+	volatile uint32_t IDR;
+	volatile uint32_t ODR;
+	volatile uint32_t BSRR;
+	volatile uint32_t LCKR;
+	volatile uint32_t AF[2];
 } GPIO_TypeDef;
 
 _Static_assert(offsetof(GPIO_TypeDef, ODR) == 0x14, "GPIO ODR offset");
@@ -43,23 +43,23 @@ _Static_assert(offsetof(GPIO_TypeDef, AF) == 0x20, "GPIO AFR offset");
 #define RCC_BASE 0x40023800UL
 
 typedef struct {
-  volatile uint32_t CR;
-  volatile uint32_t PLLCFGR;
-  volatile uint32_t CFGR;
-  volatile uint32_t CIR;
-  volatile uint32_t AHB1RSTR;
-  volatile uint32_t AHB2RSTR;
-  volatile uint32_t AHB3RSTR;
-  uint32_t RESERVED0;
-  volatile uint32_t APB1RSTR;
-  volatile uint32_t APB2RSTR;
-  uint32_t RESERVED1[2];
-  volatile uint32_t AHB1ENR; // 0x30
-  volatile uint32_t AHB2ENR; // 0x34
-  volatile uint32_t AHB3ENR; // 0x38
-  uint32_t RESERVED2;        // 0x3C
-  volatile uint32_t APB1ENR; // 0x40
-  volatile uint32_t APB2ENR; // 0x44
+	volatile uint32_t CR;
+	volatile uint32_t PLLCFGR;
+	volatile uint32_t CFGR;
+	volatile uint32_t CIR;
+	volatile uint32_t AHB1RSTR;
+	volatile uint32_t AHB2RSTR;
+	volatile uint32_t AHB3RSTR;
+	uint32_t RESERVED0;
+	volatile uint32_t APB1RSTR;
+	volatile uint32_t APB2RSTR;
+	uint32_t RESERVED1[2];
+	volatile uint32_t AHB1ENR; // 0x30
+	volatile uint32_t AHB2ENR; // 0x34
+	volatile uint32_t AHB3ENR; // 0x38
+	uint32_t RESERVED2; // 0x3C
+	volatile uint32_t APB1ENR; // 0x40
+	volatile uint32_t APB2ENR; // 0x44
 } RCC_TypeDef;
 
 _Static_assert(offsetof(RCC_TypeDef, AHB1ENR) == 0x30, "AHB1ENR");
@@ -72,13 +72,13 @@ _Static_assert(offsetof(RCC_TypeDef, APB2ENR) == 0x44, "APB2ENR");
 #define USART2_BASE 0x40004400UL
 
 typedef struct {
-  volatile uint32_t SR;
-  volatile uint32_t DR;
-  volatile uint32_t BRR;
-  volatile uint32_t CR1;
-  volatile uint32_t CR2;
-  volatile uint32_t CR3;
-  volatile uint32_t GTPR;
+	volatile uint32_t SR;
+	volatile uint32_t DR;
+	volatile uint32_t BRR;
+	volatile uint32_t CR1;
+	volatile uint32_t CR2;
+	volatile uint32_t CR3;
+	volatile uint32_t GTPR;
 } USART_TypeDef;
 
 _Static_assert(offsetof(USART_TypeDef, BRR) == 0x08, "USART BRR offset");
@@ -89,10 +89,10 @@ _Static_assert(offsetof(USART_TypeDef, GTPR) == 0x18, "USART GTPR offset");
 #define STK_BASE 0xE000E010UL
 
 typedef struct {
-  volatile uint32_t CTRL;
-  volatile uint32_t LOAD;
-  volatile uint32_t VAL;
-  volatile uint32_t CALIB;
+	volatile uint32_t CTRL;
+	volatile uint32_t LOAD;
+	volatile uint32_t VAL;
+	volatile uint32_t CALIB;
 } STK_TypeDef;
 
 _Static_assert(offsetof(STK_TypeDef, LOAD) == 0x04, "STK LOAD offset");
