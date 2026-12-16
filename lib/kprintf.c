@@ -64,7 +64,7 @@ int kput_u32(uint32_t value)
 
 int kput_hex32(uint32_t value)
 {
-	int count = (uint32_t)kputs("0x");
+	int count = kputs("0x");
 	return count + kput_uint(value, 16);
 }
 
