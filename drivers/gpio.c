@@ -20,7 +20,7 @@ void gpio_led_off(void)
 	GPIOA->BSRR = (1UL << (LED_PIN + 16));
 }
 
-void gpio_set_mode(GPIO_TypeDef *GPIOx, uint32_t pin, gpio_mode_t mode)
+void gpio_set_mode(GPIO_TypeDef *GPIOx, uint32_t pin, enum gpio_mode_t mode)
 {
 	uint32_t moder = GPIOx->MODER;
 	moder &= ~(3UL << (pin * 2)); /* clear the pin's 4 bytes field */
